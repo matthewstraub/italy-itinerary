@@ -23,7 +23,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html, html .col { scroll-behavior: auto !important; } }
 
 body {
   margin: 0;
@@ -80,7 +80,18 @@ p { text-wrap: pretty; }
   }
   .hero-map-btn, .sheet-bar { display: none !important; }
 
-  /* With the map put away, the list becomes one centred column */
+  /* With the map beside it, the list scrolls on its own, so its scrollbar sits at the list's
+     right edge, next to the map, instead of at the far edge of the window. */
+  html:not(.map-hidden) body { overflow: hidden; }
+  html:not(.map-hidden) .col {
+    height: 100vh; height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+  }
+  .col:focus { outline: none; } /* focused only so the keyboard can scroll it */
+
+  /* With the map put away, the list becomes one centred column (and the page scrolls again) */
   .map-hidden .layout { display: block; }
   .map-hidden .map-pane { display: none; }
   .map-hidden .col { max-width: 768px; margin: 0 auto; }
@@ -606,7 +617,8 @@ mark.hit {
 @media print {
   .map-pane, .fab, .hero-map-btn, .skip, .stop-links, .filterbar { display: none !important; }
   .layout { display: block; }
-  body { background: #fff; }
+  body { background: #fff; overflow: visible !important; }
+  .col { height: auto !important; overflow: visible !important; }
   .stop-card, .tips { box-shadow: none; }
   .stop { break-inside: avoid; }
 }

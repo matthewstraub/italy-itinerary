@@ -477,6 +477,7 @@
   var suppressSyncUntil = 0;
   var pane = $('#map-pane');
   var fab = $('#fab');
+  var col = $('.col');
   var root = document.documentElement;
   var MAP_PREF = 'italy-map-hidden';
   var mapHidden = root.classList.contains('map-hidden');   // set before the first paint by a line in <head>
@@ -486,6 +487,13 @@
   function sheetOpen() { return document.body.classList.contains('map-open'); }
   // On computers the map sits beside the list and follows it, unless it has been put away.
   function mapBeside() { return isDesktop() && !mapHidden; }
+  // With the map beside it, the list scrolls on its own, so its scrollbar sits next to it rather
+  // than at the window's far edge. Otherwise (phones, or the map put away) the whole page scrolls.
+  function scroller() { return mapBeside() ? col : (document.scrollingElement || root); }
+  function onAnyScroll(fn) {
+    window.addEventListener('scroll', fn, { passive: true });
+    col.addEventListener('scroll', fn, { passive: true });
+  }
 
   // A day's route as segments tagged with how we travelled them (car, transit or walk).
   function legMode(leg) { return leg === 'car' ? 'car' : 'transit'; }
@@ -813,7 +821,7 @@
     currentDay = null;
     updateScrollSpy(null);
     if (mapBeside()) setActiveDay(null);
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    scroller().scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
   // Day chips on the phone map sheet: show that day, and move the list underneath to match.
@@ -871,11 +879,12 @@
   function initScrollSync() {
     daySections = $$('.day');
     var queued = false;
-    window.addEventListener('scroll', function () {
+    onAnyScroll(function () {
+      rememberAnchorSoon();
       if (queued) return;
       queued = true;
       requestAnimationFrame(function () { queued = false; syncToScroll(); });
-    }, { passive: true });
+    });
     window.addEventListener('resize', syncToScroll);
     syncToScroll();
   }
@@ -907,12 +916,15 @@
     closePopup();
   }
   function syncLayoutMode() {
+    var anchor = lastAnchor;
     if (isDesktop()) closeMap();
     syncPaneInert();
     updateFab();
     if (!isDesktop() || !mapHidden) initMap();
-    // Let the new layout settle, resize the map to it, then frame the day being read.
+    // Let the new layout settle and put back what you were reading (phones scroll the page,
+    // computers scroll the list), then resize the map and frame the day being read.
     requestAnimationFrame(function () {
+      restoreAnchor(anchor);
       if (!map) return;
       map.resize();
       if (mapBeside()) {
@@ -922,10 +934,11 @@
     });
   }
 
-  /* ---------- Putting the map away on computers ---------- */
-  // Hiding or showing the map changes the list's width, so keep whatever you were reading in place.
+  /* ---------- Keeping your place when the layout changes ---------- */
+  // Hiding or showing the map changes the list's width (and what scrolls), so keep whatever you
+  // were reading in place.
   function readingAnchor() {
-    if (window.scrollY < 1) return null;
+    if (scroller().scrollTop < 1) return null;
     var line = $('#filterbar').getBoundingClientRect().bottom;
     var els = $$('.day-head, .stops > li, .tips');
     for (var i = 0; i < els.length; i++) {
@@ -938,9 +951,18 @@
     if (!a) return;
     var d = a.el.getBoundingClientRect().top - a.top;
     if (Math.abs(d) < 1) return;
-    root.style.scrollBehavior = 'auto';   // a jump, not a glide
-    window.scrollBy(0, d);
-    root.style.scrollBehavior = '';
+    var s = scroller();
+    s.style.scrollBehavior = 'auto';   // a jump, not a glide
+    s.scrollTop += d;
+    s.style.scrollBehavior = '';
+  }
+  // Remember what's being read once scrolling settles, so switching between the phone and
+  // computer layouts (turning a tablet, say) can put it back.
+  var lastAnchor = null;
+  var anchorTimer = null;
+  function rememberAnchorSoon() {
+    clearTimeout(anchorTimer);
+    anchorTimer = setTimeout(function () { lastAnchor = readingAnchor(); }, 200);
   }
 
   function setMapHidden(hidden) {
@@ -982,10 +1004,10 @@
       hovered = id;
       if (id && markers[id]) markers[id].el.classList.add('is-hover');
     }
-    window.addEventListener('scroll', function () {
+    onAnyScroll(function () {
       scrollQuietAt = Date.now() + 160;
       setHovered(null);
-    }, { passive: true });
+    });
     $('#day-list').addEventListener('mouseover', function (e) {
       if (Date.now() < scrollQuietAt) return;
       var stop = e.target.closest('.stop');
@@ -1069,6 +1091,17 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeMap();
+    });
+
+    // When the list scrolls on its own and nothing has focus yet, Page Down, the space bar and
+    // the arrow keys have nothing to move, so hand them to the list.
+    var SCROLL_KEYS = ['PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp', ' '];
+    document.addEventListener('keydown', function (e) {
+      if (!mapBeside() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (document.activeElement && document.activeElement !== document.body) return;
+      if (SCROLL_KEYS.indexOf(e.key) === -1) return;
+      col.tabIndex = -1;
+      col.focus({ preventScroll: true });
     });
 
     if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', syncLayoutMode);
