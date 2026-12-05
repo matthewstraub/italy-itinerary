@@ -17,6 +17,10 @@
   - A travel leg:  { leg: "car" | "train" | "plane", text, via: [[lat, lng, "label"], ...] }
   - A sub-heading: { heading: "Dinner options" }
   - A day's optional  from: [lat, lng]  is where its route line starts (usually the night's stay).
+
+  Each "Good to know" tip has a title and text. Optional: link { href, label } or links [ ... ];
+  signs [{ sign: "telepass" | "cards" | "cash", text }] to draw toll-lane signs with what each means;
+  more, a second paragraph shown after the signs.
 */
 window.TRIP = {
   footnote: "Place details were last checked in December 2026. Hours, prices and rules change, so confirm before you go.",
@@ -385,6 +389,18 @@ window.TRIP = {
       link: { href: "https://www.trenitalia.com/en/connections/leonardo-express.html", label: "Leonardo Express" } },
     { title: "Watch out for ZTLs",
       text: "Most historic centers are camera-enforced limited traffic zones (ZTL), and driving into one means a fine in the mail. Park outside: we've included the car parks we used in Lucca, Pisa and Pienza. If your hotel is inside a ZTL, as ours in Siena was, ask them to register your plate." },
+    { title: "Know your toll lanes",
+      text: "Most autostrade are toll roads: you take a ticket when you get on and pay when you get off. We weren't sure which lane to use with our rental car, so here's what the signs over the toll booths mean.",
+      signs: [
+        { sign: "telepass", text: "Telepass only, for cars with an electronic toll box. Unless your rental comes with one (ask at pickup), stay out." },
+        { sign: "cards", text: "Cards only, contactless included. A small yellow T on the sign means Telepass cars can use it too." },
+        { sign: "cash", text: "Cash, paid at a machine that gives change or to an attendant. Card logos on the sign mean cards work there too." }
+      ],
+      more: "Getting on, take a ticket from any lane that isn't yellow and keep it: lose it and you're charged from the farthest entrance. If you end up in a Telepass lane anyway, don't reverse. Press the help button, and if you're given an unpaid-toll slip (“mancato pagamento”), pay it online within 15 days to avoid extra fees. Unpaid tolls are billed to the car's owner, so a rental company passes them on to you with its own fee, even years later.",
+      links: [
+        { href: "https://www.autostrade.it/en/servizi-al-cliente/pedaggio/metodi-di-pagamento", label: "How to pay tolls" },
+        { href: "https://www.autostrade.it/en/servizi-al-cliente/pedaggio/mancato-pagamento/paga-online", label: "Pay an unpaid toll" }
+      ] },
     { title: "Reserve winery visits",
       text: "Tastings, tours and lunches at the Chianti and Montepulciano wineries are mostly by reservation." }
   ]

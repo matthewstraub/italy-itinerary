@@ -57,7 +57,10 @@
     tip: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
     up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    card: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+    banknote: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+    coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>'
   };
   function icon(name) {
     return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || '') + '</svg>';
@@ -179,10 +182,34 @@
     }).join('');
   }
 
+  // Toll-lane signs, drawn roughly as they look over Italian toll booths (yellow, blue, white).
+  var LANE_SIGNS = {
+    telepass: { label: 'Yellow Telepass sign', html: 'Telepass' },
+    cards: { label: 'Blue “Carte” sign', html: icon('card') + 'Carte' },
+    cash: { label: 'White sign with a cash symbol', html: icon('banknote') + icon('coins') }
+  };
+  function laneSign(kind) {
+    var s = LANE_SIGNS[kind];
+    if (!s) return '';
+    return '<span class="lane-sign lane-sign--' + kind + '" role="img" aria-label="' + esc(s.label) + '">' + s.html + '</span>';
+  }
+
   function renderTips() {
     $('#tip-list').innerHTML = T.tips.map(function (t) {
-      var link = t.link ? ' <a href="' + esc(t.link.href) + '" target="_blank" rel="noopener">' + esc(t.link.label) + ' ↗</a>' : '';
-      return '<li><h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + link + '</p></li>';
+      var links = (t.links || (t.link ? [t.link] : [])).map(function (l) {
+        return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>';
+      }).join(' · ');
+      var linkHtml = links ? ' ' + links : '';
+      var signs = t.signs
+        ? '<ul class="lane-signs">' + t.signs.map(function (s) {
+            return '<li>' + laneSign(s.sign) + '<p>' + esc(s.text) + '</p></li>';
+          }).join('') + '</ul>'
+        : '';
+      return '<li><h3>' + esc(t.title) + '</h3>' +
+        '<p>' + esc(t.text) + (t.more ? '' : linkHtml) + '</p>' +
+        signs +
+        (t.more ? '<p>' + esc(t.more) + linkHtml + '</p>' : '') +
+      '</li>';
     }).join('');
     $('#checked-note').textContent = T.footnote || '';
   }

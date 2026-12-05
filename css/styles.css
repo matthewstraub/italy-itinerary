@@ -416,10 +416,29 @@ mark.hit {
 }
 .tips h2 { margin: 0 0 10px; font: 600 26px/1.2 var(--serif); }
 .tips ul { margin: 0; padding: 0; list-style: none; }
-.tips li { padding: 14px 0; border-top: 1px solid var(--line); }
-.tips li:first-child { border-top: 0; padding-top: 6px; }
+#tip-list > li { padding: 14px 0; border-top: 1px solid var(--line); }
+#tip-list > li:first-child { border-top: 0; padding-top: 6px; }
 .tips h3 { margin: 0 0 4px; font: 600 16px/1.3 var(--sans); }
 .tips p { margin: 0; color: var(--ink-2); font-size: 15px; }
+#tip-list > li > p + p,
+.tips .lane-signs + p { margin-top: 10px; }
+
+/* Toll-lane signs: what to look for over the booths, and what each lane takes */
+.tips .lane-signs { display: grid; gap: 10px; margin: 12px 0 0; }
+.lane-signs li { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: 12px; }
+.lane-signs p { font-size: 14.5px; line-height: 1.45; }
+.lane-sign {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 26px; padding: 0 8px;
+  border-radius: 5px;
+  font: 700 13px/1 var(--sans); letter-spacing: .01em;
+  box-shadow: 0 1px 2px rgba(34, 30, 26, .18);
+}
+.lane-sign .icon { width: 15px; height: 15px; }
+.lane-sign--telepass { background: #FFD200; color: #1A1A1A; }
+.lane-sign--cards { background: #1C4FA1; color: #fff; }
+.lane-sign--cash { background: #fff; color: #1A1A1A; box-shadow: inset 0 0 0 1.5px #1A1A1A; }
 
 .site-foot { margin-top: 36px; color: var(--muted); font-size: 13px; }
 .site-foot p { margin: 0 0 6px; }
