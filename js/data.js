@@ -61,7 +61,7 @@ window.TRIP = {
 
     {
       from: [43.775259, 11.245893],
-      n: 2, where: "Florence", title: "David, the Uffizi and a wine window",
+      n: 2, where: "Florence", title: "David, the Uffizi and two wine windows",
       items: [
         { id: "f-accademia", name: "Galleria dell'Accademia", cat: "sight", label: "Museum",
           town: "Florence", addr: "Via Ricasoli 58/60", lat: 43.776815, lng: 11.258642,
@@ -90,6 +90,10 @@ window.TRIP = {
           note: "About a 10-minute walk from the Uffizi, across the Arno.",
           tip: "The window only pours at set times, usually early evening, so check before you go.",
           links: { web: "https://www.babaefirenze.it" } },
+        { id: "f-belle-donne", name: "Buchetta del Vino Belle Donne", cat: "wine", label: "Wine window",
+          town: "Florence", addr: "Via delle Belle Donne 16r", lat: 43.772835, lng: 11.250524,
+          desc: "A historic wine window (buchetta del vino) on a little street near Santa Maria Novella. It was restored in 2022 and pours wine through the wall again.",
+          links: { wiki: "https://en.wikipedia.org/wiki/Wine_window", wikiLabel: "About wine windows" } },
         { id: "f-santa-croce", name: "Basilica di Santa Croce", cat: "sight", label: "Church",
           town: "Florence", addr: "Piazza di Santa Croce 16", lat: 43.768365, lng: 11.26302,
           desc: "Florence's great Franciscan basilica, with Giotto frescoes and the tombs of Michelangelo, Galileo and Machiavelli.",
@@ -124,6 +128,9 @@ window.TRIP = {
           desc: "Leather and souvenir stalls fill the streets around the 19th-century market hall. Inside: fresh-food stalls downstairs, a food hall upstairs.",
           tip: "The downstairs food market closes mid-afternoon and on Sundays; the upstairs food hall stays open into the evening.",
           links: { web: "https://www.mercatocentrale.it/firenze/", webLabel: "Mercato Centrale" } },
+        { id: "f-omidimo", name: "Omidimo", cat: "shop", label: "Leather shop",
+          town: "Florence", addr: "Via dell'Ariento 22/24r", lat: 43.775945, lng: 11.25327,
+          desc: "Leather shop on the San Lorenzo market street, selling leather jackets, bags and accessories." },
         { id: "f-pastella", name: "Osteria Pastella", cat: "food", label: "Dinner",
           town: "Florence", addr: "Via della Scala 17r", lat: 43.773888, lng: 11.247796,
           desc: "Fresh-pasta osteria near Santa Maria Novella, known for pasta finished tableside in a wheel of cheese.",
@@ -176,7 +183,12 @@ window.TRIP = {
         { id: "c-casa-ercole", name: "Casa Ercole", cat: "stay", nights: 2,
           town: "Greve in Chianti", addr: "Località Sillano", lat: 43.586445, lng: 11.272086,
           q: "Casa Ercole, Sillano, Greve in Chianti",
-          desc: "Small family-run organic farm stay in the hills outside Greve in Chianti." }
+          desc: "Small family-run organic farm stay in the hills outside Greve in Chianti." },
+        { id: "c-locanda", by: "car", name: "Locanda di Poggio al Sole", cat: "food", label: "Dinner",
+          town: "Greve in Chianti", addr: "Località Sillano 11", lat: 43.578913, lng: 11.27368,
+          desc: "The Poggio al Sole wine estate's restaurant and wine bar, just down the road from Casa Ercole, serving Tuscan dishes on a panoramic terrace.",
+          tip: "It's not at the estate's winery near Badia a Passignano, so use the Sillano address.",
+          links: { web: "https://poggioalsole.com/en/locanda/" } }
       ]
     },
 
@@ -189,17 +201,12 @@ window.TRIP = {
           desc: "Family-run Chianti Classico estate outside Castellina in Chianti, with cellar visits and a terrace looking over the hills.",
           note: "We booked the tasting with lunch and a tour.",
           links: { web: "https://famigliamazzarrini.it/en/the-winery/", tickets: "https://famigliamazzarrini.it/en/experiences/", ticketsLabel: "Experiences" } },
-        { heading: "Dinner in Greve: our two options" },
+        { heading: "Dinner in Greve" },
         { id: "c-falorni", by: "car", name: "Antica Macelleria Falorni", cat: "food", label: "Butcher & bistro",
           town: "Greve in Chianti", addr: "Piazza Giacomo Matteotti 66", lat: 43.582327, lng: 11.316885,
           desc: "Historic butcher and salumeria on Greve's main square, with a bistro for tasting Tuscan cured meats.",
           tip: "Closes at 7 pm, so go early.",
-          links: { web: "https://falorni.it/" } },
-        { id: "c-mangiando", name: "Osteria Mangiando Mangiando", cat: "food", label: "Dinner",
-          town: "Greve in Chianti", addr: "Piazza Giacomo Matteotti 80", lat: 43.582183, lng: 11.316142,
-          desc: "Osteria on the same square, serving Tuscan classics like bistecca alla fiorentina.",
-          tip: "Closed Thursdays.",
-          links: { web: "https://www.mangiandomangiando.it" } }
+          links: { web: "https://falorni.it/" } }
       ]
     },
 
@@ -227,7 +234,7 @@ window.TRIP = {
           links: { web: "https://www.acasamastacchi.it/en/" } },
         { id: "s-da-divo", name: "Antica Osteria Da Divo", cat: "food", label: "Dinner",
           town: "Siena", addr: "Via Franciosa 25/29", lat: 43.318068, lng: 11.328169,
-          desc: "Tuscan restaurant in the old town, a few steps from the Duomo.",
+          desc: "Tuscan restaurant in the old town, a few steps from the Duomo. Below its medieval dining room, steps lead down into cave-like underground rooms from Etruscan times, with niches that once held funerary urns.",
           note: "We reserved ahead.",
           links: { web: "https://www.osteriadadivo.com/" } }
       ]
@@ -276,7 +283,10 @@ window.TRIP = {
           town: "Pienza", addr: "Via dell'Apparita 3/5", lat: 43.076822, lng: 11.680458,
           q: "La Carbonaia, Via dell'Apparita, Pienza",
           desc: "Guest rooms a short walk from the center of Pienza.",
-          tip: "There's no parking on site, so use one of the car parks above." }
+          tip: "There's no parking on site, so use one of the car parks above." },
+        { id: "v-casello", name: "Bar Il Casello", cat: "food", label: "Bar",
+          town: "Pienza", addr: "Via del Casello 3", lat: 43.076213, lng: 11.68012,
+          desc: "Casual bar on Via del Casello, with views across the Val d'Orcia. A good spot at sunset." }
       ]
     },
 
@@ -318,10 +328,6 @@ window.TRIP = {
           town: "Pienza", addr: "Viale Mario Mencattelli 2", lat: 43.077561, lng: 11.680936,
           desc: "Family-run trattoria serving traditional Tuscan cooking.",
           tip: "Closed Mondays." },
-        { id: "v-via-amore", name: "Via dell'Amore", cat: "sight", label: "Lane",
-          town: "Pienza", lat: 43.076326, lng: 11.680055,
-          desc: "One of four tiny lanes off the main street (with Via del Bacio, Via del Buio and Via della Fortuna), known for its street sign.",
-          links: { web: "https://www.visittuscany.com/en/towns-and-villages/pienza/", webLabel: "Visit Tuscany" } },
         { id: "v-rossellino", name: "Corso il Rossellino", cat: "shop", label: "Main street",
           town: "Pienza", lat: 43.07628, lng: 11.68085,
           desc: "Pienza's main street, named for Bernardo Rossellino, the architect who rebuilt the town for Pius II. Lined with pecorino shops." },
@@ -361,7 +367,12 @@ window.TRIP = {
           town: "Rome", addr: "Via del Viminale 7/A", lat: 41.901058, lng: 12.496913,
           desc: "Traditional Roman cooking a few minutes' walk from Termini.",
           tip: "Open for dinner only, and closed Sundays.",
-          links: { web: "https://www.neronealviminale.it/" } }
+          links: { web: "https://www.neronealviminale.it/" } },
+        { id: "r-maestro", name: "Maestro Bistrot & Cocktail Bar", cat: "food", label: "Cocktails",
+          town: "Rome", addr: "Via del Viminale 23", lat: 41.900656, lng: 12.496235,
+          desc: "All-day bistro and cocktail bar by the Teatro dell'Opera, a short walk along the same street from Nerone.",
+          tip: "Open every day from 11:30 am to 1:30 am.",
+          links: { web: "https://www.maestrobistrot.it/" } }
       ]
     },
 
