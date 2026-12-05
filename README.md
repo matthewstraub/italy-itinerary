@@ -25,6 +25,12 @@ Then open <http://localhost:8765>.
 The site is served by GitHub Pages from the root of the `main` branch. Push to `main` and
 Pages redeploys within a minute or two.
 
+## A site like this for another trip
+
+[`trip-site-instructions.md`](trip-site-instructions.md) is a brief for Claude: attach it to a
+new chat along with a trip's itinerary to build the same kind of site for that trip, starting
+from this repo's code.
+
 ## Credits
 
 - Map: [MapLibre GL JS](https://maplibre.org) with the free [OpenFreeMap](https://openfreemap.org) "Liberty" style (colours nudged toward Apple Maps in `js/app.js`), © [OpenMapTiles](https://www.openmaptiles.org/), data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
