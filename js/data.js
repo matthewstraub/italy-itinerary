@@ -48,7 +48,7 @@ window.TRIP = {
     {
       n: 1, where: "Rome → Florence", title: "Land in Rome, train to Florence",
       items: [
-        { leg: "plane", text: "Fly into Rome Fiumicino (FCO).",
+        { leg: "plane", text: "Fly from New York (JFK) into Rome Fiumicino (FCO) on Norse Atlantic.",
           via: [[41.8003, 12.2389, "Rome Fiumicino airport (FCO)"]] },
         { leg: "train", text: "Leonardo Express to Roma Termini (about 30 min), then a high-speed train to Firenze Santa Maria Novella (about 1½ hrs).",
           via: [[41.9012, 12.5017, "Roma Termini"], [43.7776, 11.2474, "Firenze Santa Maria Novella station"]] },
@@ -393,13 +393,17 @@ window.TRIP = {
           note: "We had skip-the-line tickets.",
           tip: "Buy from the official site only; look-alike sites charge more. Closed most Sundays, with free entry on the last Sunday of the month.",
           links: { web: "https://www.museivaticani.va/content/museivaticani/en.html", tickets: "https://tickets.museivaticani.va/home" } },
-        { leg: "plane", text: "Back to Fiumicino for the flight home. The Leonardo Express from Termini takes about 30 minutes.",
+        { leg: "plane", text: "Back to Fiumicino for the Norse flight home to New York (JFK). The Leonardo Express from Termini takes about 30 minutes.",
           via: [[41.8003, 12.2389, "Rome Fiumicino airport (FCO)"]] }
       ]
     }
   ],
 
   tips: [
+    { title: "Bid for an upgrade on Norse",
+      text: "We flew Norse Atlantic between New York (JFK) and Rome, both ways, and used its bid-to-upgrade option. Both times we bid the lowest amount allowed, and both times we got the upgrade. It was definitely worth it: more room, better service and meals, and much easier to rest on the flight.",
+      more: "Norse now calls it SkyBid. Economy passengers can bid for its Biz Premium cabin from 15 days before departure until check-in opens (travel-agency bookings may not qualify). Your card is charged when you bid and refunded in full if the bid isn't accepted.",
+      link: { href: "https://help.flynorse.com/articles/upgrades-skybid", label: "How SkyBid works" } },
     { title: "Book the big sights ahead",
       text: "The Accademia, the Uffizi, the Duomo's dome, the Leaning Tower climb, the Colosseum and the Vatican Museums all sell timed tickets. We booked the Accademia, the Uffizi, a Colosseum tour and the Vatican before the trip." },
     { title: "Trains for the cities, a car for the countryside",

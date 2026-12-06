@@ -27,7 +27,8 @@ and Google Maps, our own notes, and practical tips. Personal details are removed
 
 - **Workshop locally first.** Build in the local folder, preview it in the browser pane, and
   iterate on our feedback. For the preview, add `.claude/launch.json` running
-  `python3 -m http.server 8765 --bind 127.0.0.1`, and keep `.claude/` in `.gitignore`.
+  `python3 -m http.server <port> --bind 127.0.0.1`, and keep `.claude/` in `.gitignore`. Give
+  each trip its own port (Italy uses 8766, Paris–Amsterdam 8765), so two previews can run at once.
 - **Ask before anything goes public.** Creating the repo, turning on GitHub Pages and every push each
   need a clear yes in chat. After a push, confirm the change on the live site.
 - **When we send a list of changes,** ask about anything unclear first, in one round of questions.
