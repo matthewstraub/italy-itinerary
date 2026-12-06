@@ -15,21 +15,31 @@ The comment at the top of the file lists every field.
 ## Previewing locally
 
 ```bash
-python3 -m http.server 8765
+python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
-Then open <http://localhost:8765>.
+Then open <http://localhost:8766>.
 
 ## Publishing
 
 The site is served by GitHub Pages from the root of the `main` branch. Push to `main` and
 Pages redeploys within a minute or two.
 
-## A site like this for another trip
+## Share card
 
-[`trip-site-instructions.md`](trip-site-instructions.md) is a brief for Claude: attach it to a
-new chat along with a trip's itinerary to build the same kind of site for that trip, starting
-from this repo's code.
+`og-image.png`, the picture that shows up when the link is shared, is a 1200×630 screenshot of
+[`tools/og-card.html`](tools/og-card.html). To change it, edit that file and re-render it from
+the repo root with headless Chrome:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+  --hide-scrollbars --no-first-run --user-data-dir="$(mktemp -d)" --window-size=1200,630 \
+  --virtual-time-budget=8000 --screenshot="$PWD/og-image.png" "file://$PWD/tools/og-card.html"
+```
+
+Then open `og-image.png` and check it. The card loads Fraunces and Inter from Google Fonts, so
+it needs a network connection; make sure it didn't fall back to another font and that
+everything fits.
 
 ## Credits
 

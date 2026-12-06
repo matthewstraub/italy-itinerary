@@ -14,7 +14,7 @@
       alt     marks a backup option, e.g. "Backup" (dashed card, left off the route line)
       q       custom search text for the Apple Maps / Google Maps links
       by      how we got there ("car", "walk", "transit") when no travel leg comes right before it
-  - A travel leg:  { leg: "car" | "train" | "plane", text, via: [[lat, lng, "label"], ...] }
+  - A travel leg:  { leg: "car" | "train" | "bus" | "boat" | "plane", text, via: [[lat, lng, "label"], ...] }
   - A sub-heading: { heading: "Dinner options" }
   - A day's optional  from: [lat, lng]  is where its route line starts (usually the night's stay).
 
